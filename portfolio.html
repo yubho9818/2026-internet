@@ -1,41 +1,45 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>인터넷활용 실습 템플릿</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 웹 포트폴리오</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>이름: (여기에 추가)</h1>
-  <p class="subtitle">한 줄 소개: (여기에 추가)</p>
-</header>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="portfolio.html">Portfolio</a>
-  <a href="contact.html">Contact</a>
-</nav>
-<main class="container">
-<section>
-  <h2>Portfolio</h2>
-  <p>프로젝트/과제 목록을 간단 설명과 함께 적어 주세요.</p>
-  <ol>
-    <li>
-      <strong>프로젝트 제목: (여기에 추가)</strong><br>
-      설명: (여기에 추가) — <a href="(깃허브 또는 배포 링크)">링크</a>
-    </li>
-    <li>
-      <strong>프로젝트 제목: (여기에 추가)</strong><br>
-      설명: (여기에 추가) — <a href="(깃허브 또는 배포 링크)">링크</a>
-    </li>
-  </ol>
-</section>
-</main>
-<footer>
-  <small>&copy; <span id="year"></span> 이름: (여기에 추가)</small>
-</footer>
-<script src="script.js"></script>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="portfolio.html">MY PORTFOLIO</a>
+      <a href="#works">실습 작품</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">INTERNET APPLICATION · WEEK 11</p>
+      <h1>작은 코드로 만드는<br><span>나만의 웹 기능</span></h1>
+      <p class="hero-copy">JavaScript 코어 객체를 활용해 만든 실습 결과물입니다.<br>
+      날짜를 계산하고, 무작위로 항목을 선택하는 기능을 직접 구현했습니다.</p>
+      <a class="primary-button" href="#works">실습 확인하기 <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="section" id="works">
+      <div class="section-heading">
+        <div><p class="eyebrow">MY WORKS</p><h2>실습 작품</h2></div>
+        <span class="work-count">02 PROJECTS</span>
+      </div>
+      <ol class="project-list">
+        <li>
+          <strong>실습 1: D-Day 계산기</strong><br>
+          설명: Date 객체를 활용하여 D-Day를 계산합니다.
+          — <a href="dday.html">페이지 바로가기</a>
+        </li>
+        <li>
+          <strong>실습 2: 랜덤 뽑기</strong><br>
+          설명: String, Array, Math 객체를 조합한 랜덤 뽑기입니다.
+          — <a href="random.html">페이지 바로가기</a>
+        </li>
+      </ol>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><span>인터넷활용 11주차 실습</span><span>JavaScript Core Objects</span></div></footer>
 </body>
 </html>

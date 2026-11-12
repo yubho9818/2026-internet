@@ -1,36 +1,68 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>인터넷활용 실습 템플릿</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나의 웹 포트폴리오</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>이름: 심동섭 </h1>
-  <p class="subtitle">한 줄 소개: 광운대학교 정보융합학부 26학번</p>
-</header>
-<nav>
-  <a href="index.html">Home</a>
-  <a href="about.html">About</a>
-  <a href="portfolio.html">Portfolio</a>
-  <a href="contact.html">Contact</a>
-</nav>
-<main class="container">
-<section>
-  <h2>홈</h2>
-  <p>안녕하세요! 저는 <strong>이름: 심동섭 </strong> 입니다.</p>
-  <ul>
-    <li>학과/학번: 정보융합학부/26학번 </li>
-    <li>관심 분야: 축구,운동 </li>
-    <li>기술 스택(예: HTML, CSS, JS): 아직 없음 </li>
-  </ul>
-</section>
-</main>
-<footer>
-  <small>&copy; <span id="year"></span> 이름: (여기에 추가)</small>
-</footer>
-<script src="script.js"></script>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">MY PORTFOLIO</a>
+      <a href="#works">실습 작품</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">INTERNET APPLICATION · WEEK 11</p>
+      <h1>작은 코드로 만드는<br><span>나만의 웹 기능</span></h1>
+      <p class="hero-copy">JavaScript 코어 객체를 활용해 만든 실습 결과물입니다.<br>
+      날짜를 계산하고, 무작위로 항목을 선택하는 기능을 직접 구현했습니다.</p>
+      <a class="primary-button" href="#works">실습 확인하기 <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MY WORKS</p>
+          <h2>실습 작품</h2>
+        </div>
+        <span class="work-count">02 PROJECTS</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="project-number">01 / DATE OBJECT</div>
+          <div class="project-icon" aria-hidden="true">📅</div>
+          <h3>D-Day 계산기</h3>
+          <p>오늘 날짜와 목표 날짜의 차이를 계산하여 남은 날짜 또는 지난 날짜를 보여줍니다.</p>
+          <a class="text-link" href="dday.html">페이지 바로가기 <span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="project-card">
+          <div class="project-number">02 / STRING · ARRAY · MATH</div>
+          <div class="project-icon" aria-hidden="true">🎲</div>
+          <h3>랜덤 뽑기</h3>
+          <p>쉼표로 구분해 입력한 항목 중 하나를 무작위로 선택합니다.</p>
+          <a class="text-link" href="random.html">페이지 바로가기 <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-strip">
+      <p class="eyebrow">ABOUT THIS PROJECT</p>
+      <p>이번 실습에서는 JavaScript의 Date, Math, String, Array 객체를 사용해<br class="desktop-only">
+      사용자 입력을 처리하고 결과를 웹페이지에 출력하는 방법을 연습했습니다.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>인터넷활용 11주차 실습</span>
+      <span>JavaScript Core Objects</span>
+    </div>
+  </footer>
 </body>
 </html>
