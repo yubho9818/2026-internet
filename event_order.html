@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="onchange, onblur, onsubmit 이벤트로 총액을 계산하고 주문을 제어하는 스마트 피자 주문서 실습 페이지입니다.">
+  <title>스마트 피자 주문서 | 심동섭의 홈페이지</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* 기능 1: 체크된 메뉴만 골라 총액 계산 */
+    function recalc() {
+      var total = 0;
+      var checks = document.getElementsByClassName("menu-check");
+      var qtys = document.getElementsByClassName("menu-qty");
+
+      for (var i = 0; i < checks.length; i++) {
+        if (checks[i].checked) {
+          var price = parseInt(checks[i].value);
+          var quantity = parseInt(qtys[i].value);
+
+          if (isNaN(quantity) || quantity < 1) {
+            quantity = 1;
+          }
+
+          total += price * quantity;
+        }
+      }
+
+      document.getElementById("total").value = total;
+    }
+
+    /* 기능 2: 배달 주소 확인 (경고만 하고 포커스는 되돌리지 않음) */
+    function checkAddress() {
+      var addr = document.getElementById("addr");
+      if (addr.value.trim() === "") {
+        alert("배달 받으실 주소를 반드시 입력해주세요!");
+      }
+    }
+
+    /* 기능 3: 주문 전송 제어 */
+    function validateOrder(e) {
+      e = e || window.event;
+
+      var total = parseInt(document.getElementById("total").value) || 0;
+      var addr = document.getElementById("addr");
+
+      // 총액이 0원이면 주문을 막는다 (필수)
+      if (total === 0) {
+        alert("상품을 적어도 하나는 선택해야 주문 가능합니다.");
+        e.preventDefault();
+        return false;
+      }
+
+      // 주소가 비어 있으면 주문을 막는다
+      if (addr.value.trim() === "") {
+        alert("배달 받으실 주소를 입력해 주세요.");
+        e.preventDefault();
+        return false;
+      }
+
+      // 주문 성공: 페이지를 이동하지 않고 알림만 띄운다
+      alert("주문이 완료되었습니다!\n총 결제금액: " + total + "원");
+      e.preventDefault();
+      return false;
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <div class="nav-links">
+        <a href="index.html">홈</a>
+        <a href="about.html">소개</a>
+        <a class="active" href="portfolio.html">포트폴리오</a>
+        <a href="contact.html">연락처</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container tool-main">
+    <a class="back-link" href="portfolio.html">← 포트폴리오</a>
+    <section class="tool-card wide">
+      <p class="eyebrow">PRACTICE 05 · EVENT / FORM</p>
+      <h1>스마트 피자 주문서</h1>
+      <p class="tool-description">메뉴를 체크하면 총액이 바로 계산됩니다. 총액이 0원이면 주문할 수 없습니다.</p>
+
+      <form id="orderForm" action="#" onsubmit="return validateOrder(event)">
+
+        <div class="order-menu">
+          <div class="menu-row">
+            <label><input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자</label>
+            <span class="menu-price">15,000원</span>
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+          </div>
+          <div class="menu-row">
+            <label><input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자</label>
+            <span class="menu-price">12,000원</span>
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+          </div>
+          <div class="menu-row">
+            <label><input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가</label>
+            <span class="menu-price">2,000원</span>
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+          </div>
+          <div class="menu-row">
+            <label><input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L</label>
+            <span class="menu-price">1,500원</span>
+            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="addr">배달 주소</label>
+          <input type="text" id="addr" placeholder="주소를 입력하세요" onblur="checkAddress()">
+        </div>
+
+        <div class="total-box">
+          <span>주문 합계</span>
+          <span class="total-value"><input type="text" id="total" value="0" readonly> 원</span>
+        </div>
+
+        <div class="btn-set">
+          <button class="btn primary" type="submit">주문하기</button>
+          <button class="btn" type="button" onclick="resetOrder()">초기화</button>
+        </div>
+      </form>
+
+      <p class="small-note">주소 입력란에서 다른 곳으로 이동하면 입력 여부를 확인합니다. 총액이 0원이면 주문 전송을 막습니다.</p>
+    </section>
+
+    <div class="practice-pager">
+      <a href="dom_list.html">← 실습 4: 댓글 추가·삭제</a>
+      <a href="event_car.html">실습 6: 키보드 자동차 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
+      <span>실습 5 · Event / Form</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    // 초기화 버튼: 입력값을 모두 비우고 총액을 0원으로 되돌린다
+    function resetOrder() {
+      document.getElementById("orderForm").reset();
+      document.getElementById("addr").value = "";
+      recalc();
+    }
+
+    // 페이지를 열면 총액을 0원으로 맞춘다
+    window.onload = function () {
+      recalc();
+    };
+  </script>
+</body>
+</html>

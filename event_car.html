@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="window.onkeydown과 keyCode로 자동차를 움직이는 키보드 자동차 실습 페이지입니다.">
+  <title>키보드 자동차 | 심동섭의 홈페이지</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    var x = 100;      // 자동차의 x좌표
+    var y = 100;      // 자동차의 y좌표
+    var step = 10;    // 한 번에 이동하는 거리(px)
+
+    var carEl = null;
+    var stageEl = null;
+    var infoEl = null;
+
+    // 좌표를 스테이지(화면) 안으로 제한한 뒤 자동차에 적용한다
+    function moveCar() {
+      var maxX = stageEl.clientWidth - carEl.offsetWidth;
+      var maxY = stageEl.clientHeight - carEl.offsetHeight;
+
+      // 화면 밖(음수 좌표, 스테이지 크기 초과)으로 나가지 못하게 제한
+      if (x < 0) { x = 0; }
+      if (y < 0) { y = 0; }
+      if (x > maxX) { x = maxX; }
+      if (y > maxY) { y = maxY; }
+
+      // 단위는 반드시 px
+      carEl.style.left = x + "px";
+      carEl.style.top = y + "px";
+
+      infoEl.innerHTML = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
+    }
+
+    // 방향키 입력 처리
+    function onKeyDown(e) {
+      e = e || window.event;
+
+      switch (e.keyCode) {
+        case 37: x -= step; break;   // ← 왼쪽
+        case 38: y -= step; break;   // ↑ 위쪽
+        case 39: x += step; break;   // → 오른쪽
+        case 40: y += step; break;   // ↓ 아래쪽
+        default: return;             // 방향키가 아니면 아무것도 하지 않음
+      }
+
+      moveCar();
+
+      // 방향키로 페이지가 스크롤되지 않게 막는다
+      if (e.preventDefault) { e.preventDefault(); }
+    }
+
+    // 자동차 위치 초기화 (추가 기능)
+    function resetCar() {
+      x = 100;
+      y = 100;
+      moveCar();
+    }
+
+    // window.onload 안에서 이벤트를 등록한다
+    window.onload = function () {
+      carEl = document.getElementById("car");
+      stageEl = document.getElementById("stage");
+      infoEl = document.getElementById("info");
+
+      // 브라우저 창 어디에 있든 반응하도록 최상위 객체 window에 이벤트 연결
+      window.onkeydown = onKeyDown;
+
+      // 처음 위치도 경계 안으로 보정해서 적용
+      moveCar();
+    };
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <div class="nav-links">
+        <a href="index.html">홈</a>
+        <a href="about.html">소개</a>
+        <a class="active" href="portfolio.html">포트폴리오</a>
+        <a href="contact.html">연락처</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container tool-main">
+    <a class="back-link" href="portfolio.html">← 포트폴리오</a>
+    <section class="tool-card wide">
+      <p class="eyebrow">PRACTICE 06 · KEY EVENT</p>
+      <h1>키보드 자동차</h1>
+      <p class="tool-description">방향키(← ↑ → ↓)를 눌러 자동차를 10px씩 움직여 보세요. 자동차는 스테이지 밖으로 나갈 수 없습니다.</p>
+
+      <div id="stage">
+        <div id="car" aria-label="자동차">🚗</div>
+      </div>
+
+      <p id="info">현재 좌표 (x, y) = (100, 100)</p>
+
+      <div class="btn-set" style="margin-top: 14px;">
+        <button class="btn" type="button" onclick="resetCar()">위치 초기화</button>
+      </div>
+
+      <p class="small-note">position: absolute와 px 단위로 좌표를 지정하고, window.onkeydown에서 keyCode 37 · 38 · 39 · 40을 읽어 이동합니다.</p>
+    </section>
+
+    <div class="practice-pager">
+      <a href="event_order.html">← 실습 5: 스마트 피자 주문서</a>
+      <a href="portfolio.html">포트폴리오로 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
+      <span>실습 6 · Key Event</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

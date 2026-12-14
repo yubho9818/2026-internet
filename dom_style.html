@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DOM의 style 속성을 바꾸는 스타일 변환기 실습 페이지입니다.">
+  <title>스타일 변환기 | 심동섭의 홈페이지</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // 1. 글자색 변경 (red)
+    function changeColor() {
+      var obj = document.getElementById("target");
+      obj.style.color = "red";
+    }
+
+    // 2. 글자 크기 변경 (32px)
+    function changeSize() {
+      var obj = document.getElementById("target");
+      obj.style.fontSize = "32px";
+    }
+
+    // 3. 배경색 변경 (yellow)
+    function changeBackground() {
+      var obj = document.getElementById("target");
+      obj.style.backgroundColor = "yellow";
+    }
+
+    // 4. 숨기기 / 보이기 토글 (display)
+    function toggleVisibility() {
+      var obj = document.getElementById("target");
+
+      // 현재 display 상태가 none이면 보이기, 아니면 숨기기
+      if (obj.style.display === "none") {
+        obj.style.display = "block";
+      } else {
+        obj.style.display = "none";
+      }
+    }
+
+    // 5. 처음 상태로 되돌리기 (추가 기능)
+    function resetStyle() {
+      var obj = document.getElementById("target");
+      obj.style.color = "";
+      obj.style.fontSize = "";
+      obj.style.backgroundColor = "";
+      obj.style.display = "";
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <div class="nav-links">
+        <a href="index.html">홈</a>
+        <a href="about.html">소개</a>
+        <a class="active" href="portfolio.html">포트폴리오</a>
+        <a href="contact.html">연락처</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container tool-main">
+    <a class="back-link" href="portfolio.html">← 포트폴리오</a>
+    <section class="tool-card">
+      <p class="eyebrow">PRACTICE 03 · DOM STYLE</p>
+      <h1>스타일 변환기</h1>
+      <p class="tool-description">버튼을 눌러 아래 문장의 스타일을 바꿔 보세요.</p>
+
+      <!-- 변경 대상 문장 -->
+      <p id="target">이 문장의 스타일을 바꿔보세요!</p>
+
+      <!-- 제어 버튼들 -->
+      <div class="btn-set">
+        <button class="btn primary" type="button" onclick="changeColor()">글자색 변경</button>
+        <button class="btn" type="button" onclick="changeSize()">크게 보기</button>
+        <button class="btn" type="button" onclick="changeBackground()">배경 강조</button>
+        <button class="btn" type="button" onclick="toggleVisibility()">숨기기 / 보이기</button>
+      </div>
+      <div class="btn-set" style="margin-top: 10px;">
+        <button class="btn" type="button" onclick="resetStyle()">처음 상태로</button>
+      </div>
+
+      <p class="small-note">‘숨기기 / 보이기’는 누를 때마다 display 값이 none ↔ block으로 바뀌는 토글 버튼입니다.</p>
+    </section>
+
+    <div class="practice-pager">
+      <a href="random.html">← 실습 2: 랜덤 뽑기</a>
+      <a href="dom_list.html">실습 4: 댓글 추가·삭제 →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
+      <span>실습 3 · DOM Style</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

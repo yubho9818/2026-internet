@@ -3,43 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>나의 웹 포트폴리오</title>
+  <meta name="description" content="심동섭의 포트폴리오입니다. 인터넷활용 수업 실습 6개 페이지로 바로 이동할 수 있습니다.">
+  <title>포트폴리오 | 심동섭의 홈페이지</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="portfolio.html">MY PORTFOLIO</a>
-      <a href="#works">실습 작품</a>
+      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <div class="nav-links">
+        <a href="index.html">홈</a>
+        <a href="about.html">소개</a>
+        <a class="active" href="portfolio.html">포트폴리오</a>
+        <a href="contact.html">연락처</a>
+      </div>
     </nav>
   </header>
-  <main class="container">
-    <section class="hero">
-      <p class="eyebrow">INTERNET APPLICATION · WEEK 11</p>
-      <h1>작은 코드로 만드는<br><span>나만의 웹 기능</span></h1>
-      <p class="hero-copy">JavaScript 코어 객체를 활용해 만든 실습 결과물입니다.<br>
-      날짜를 계산하고, 무작위로 항목을 선택하는 기능을 직접 구현했습니다.</p>
-      <a class="primary-button" href="#works">실습 확인하기 <span aria-hidden="true">↓</span></a>
-    </section>
-    <section class="section" id="works">
-      <div class="section-heading">
-        <div><p class="eyebrow">MY WORKS</p><h2>실습 작품</h2></div>
-        <span class="work-count">02 PROJECTS</span>
-      </div>
-      <ol class="project-list">
-        <li>
-          <strong>실습 1: D-Day 계산기</strong><br>
-          설명: Date 객체를 활용하여 D-Day를 계산합니다.
-          — <a href="dday.html">페이지 바로가기</a>
-        </li>
-        <li>
-          <strong>실습 2: 랜덤 뽑기</strong><br>
-          설명: String, Array, Math 객체를 조합한 랜덤 뽑기입니다.
-          — <a href="random.html">페이지 바로가기</a>
-        </li>
-      </ol>
-    </section>
+
+  <main class="container page-main">
+    <p class="eyebrow">PORTFOLIO</p>
+    <h1 class="page-title">포트폴리오</h1>
+    <p class="lead">인터넷활용 수업에서 만든 실습 6개입니다. 제목이나 ‘페이지 바로가기’를 누르면 해당 실습 페이지로 이동합니다.</p>
+
+    <ol class="project-list">
+      <li>
+        <strong>실습 1: D-Day 계산기</strong><br>
+        설명: Date 객체를 활용하여 오늘을 기준으로 D-Day를 계산합니다.
+        — <a href="dday.html">페이지 바로가기</a>
+      </li>
+      <li>
+        <strong>실습 2: 랜덤 뽑기</strong><br>
+        설명: String, Array, Math 객체를 조합해 콤마로 구분한 항목 중 하나를 무작위로 뽑습니다.
+        — <a href="random.html">페이지 바로가기</a>
+      </li>
+      <li>
+        <strong>실습 3: 스타일 변환기</strong><br>
+        설명: DOM의 style 속성을 바꿔 글자색, 글자 크기, 배경색을 변경하고 숨기기·보이기를 토글합니다.
+        — <a href="dom_style.html">페이지 바로가기</a>
+      </li>
+      <li>
+        <strong>실습 4: 댓글 추가·삭제</strong><br>
+        설명: createElement와 appendChild로 댓글 목록을 추가하고, 항목을 클릭하면 removeChild로 삭제합니다.
+        — <a href="dom_list.html">페이지 바로가기</a>
+      </li>
+      <li>
+        <strong>실습 5: 스마트 피자 주문서</strong><br>
+        설명: onchange로 체크한 메뉴의 총액을 실시간 계산하고, 0원이면 onsubmit에서 주문을 막습니다.
+        — <a href="event_order.html">페이지 바로가기</a>
+      </li>
+      <li>
+        <strong>실습 6: 키보드 자동차</strong><br>
+        설명: window.onkeydown과 keyCode로 방향키를 읽어 자동차를 10px씩 움직이며, 화면 밖으로 나가지 못하게 제한합니다.
+        — <a href="event_car.html">페이지 바로가기</a>
+      </li>
+    </ol>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><span>인터넷활용 11주차 실습</span><span>JavaScript Core Objects</span></div></footer>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
+      <a href="index.html">홈으로 →</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
 </body>
 </html>
