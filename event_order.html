@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="onchange, onblur, onsubmit 이벤트로 총액을 계산하고 주문을 제어하는 스마트 피자 주문서 실습 페이지입니다.">
+  <meta name="theme-color" content="#5268e8">
   <title>스마트 피자 주문서 | 심동섭의 홈페이지</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%235268e8'/><text x='50' y='69' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>">
   <link rel="stylesheet" href="style.css">
   <script>
     /* 기능 1: 체크된 메뉴만 골라 총액 계산 */
@@ -12,6 +14,7 @@
       var total = 0;
       var checks = document.getElementsByClassName("menu-check");
       var qtys = document.getElementsByClassName("menu-qty");
+      var lines = [];
 
       for (var i = 0; i < checks.length; i++) {
         if (checks[i].checked) {
@@ -23,10 +26,50 @@
           }
 
           total += price * quantity;
+          lines.push({
+            name: checks[i].getAttribute("data-name"),
+            quantity: quantity,
+            amount: price * quantity
+          });
         }
       }
 
+      // 총액은 항상 숫자만 넣는다 (parseInt로 읽어서 0원인지 검사)
       document.getElementById("total").value = total;
+
+      // 추가 기능: 주문 내역 미리보기
+      showSummary(lines);
+    }
+
+    /* 추가 기능: 선택한 메뉴를 한 줄씩 보여 주는 주문 요약 */
+    function showSummary(lines) {
+      var box = document.getElementById("summary");
+      if (!box) { return; }
+
+      if (lines.length === 0) {
+        box.innerHTML = "<span class='none'>선택한 메뉴가 없습니다. 메뉴를 체크하면 여기에 주문 내역이 표시됩니다.</span>";
+        return;
+      }
+
+      var html = "<ul>";
+      for (var i = 0; i < lines.length; i++) {
+        html += "<li><span>" + lines[i].name + " × " + lines[i].quantity + "</span><b>" + lines[i].amount.toLocaleString() + "원</b></li>";
+      }
+      html += "</ul>";
+      box.innerHTML = html;
+    }
+
+    /* 추가 기능: 수량 조절 버튼 (- / +) */
+    function stepQty(btn, delta) {
+      var input = btn.parentElement.querySelector(".menu-qty");
+      var value = parseInt(input.value);
+
+      if (isNaN(value)) { value = 1; }
+      value = value + delta;
+      if (value < 1) { value = 1; }
+
+      input.value = value;
+      recalc();
     }
 
     /* 기능 2: 배달 주소 확인 (경고만 하고 포커스는 되돌리지 않음) */
@@ -68,7 +111,10 @@
 <body>
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">심</span>
+        <span class="brand-text">심동섭 <em>·</em> 정보융합학부</span>
+      </a>
       <div class="nav-links">
         <a href="index.html">홈</a>
         <a href="about.html">소개</a>
@@ -89,30 +135,63 @@
 
         <div class="order-menu">
           <div class="menu-row">
-            <label><input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자</label>
-            <span class="menu-price">15,000원</span>
-            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+            <label>
+              <input type="checkbox" class="menu-check" value="15000" data-name="콤비네이션 피자" onchange="recalc()">
+              <span class="menu-emoji" aria-hidden="true">🍕</span>
+              <span class="menu-name">콤비네이션 피자<span class="menu-price">15,000원</span></span>
+            </label>
+            <div class="qty-stepper">
+              <button class="step-btn" type="button" onclick="stepQty(this, -1)" aria-label="수량 줄이기">−</button>
+              <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+              <button class="step-btn" type="button" onclick="stepQty(this, 1)" aria-label="수량 늘리기">+</button>
+            </div>
           </div>
           <div class="menu-row">
-            <label><input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자</label>
-            <span class="menu-price">12,000원</span>
-            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+            <label>
+              <input type="checkbox" class="menu-check" value="12000" data-name="페퍼로니 피자" onchange="recalc()">
+              <span class="menu-emoji" aria-hidden="true">🍕</span>
+              <span class="menu-name">페퍼로니 피자<span class="menu-price">12,000원</span></span>
+            </label>
+            <div class="qty-stepper">
+              <button class="step-btn" type="button" onclick="stepQty(this, -1)" aria-label="수량 줄이기">−</button>
+              <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+              <button class="step-btn" type="button" onclick="stepQty(this, 1)" aria-label="수량 늘리기">+</button>
+            </div>
           </div>
           <div class="menu-row">
-            <label><input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가</label>
-            <span class="menu-price">2,000원</span>
-            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+            <label>
+              <input type="checkbox" class="menu-check" value="2000" data-name="치즈 토핑 추가" onchange="recalc()">
+              <span class="menu-emoji" aria-hidden="true">🧀</span>
+              <span class="menu-name">치즈 토핑 추가<span class="menu-price">2,000원</span></span>
+            </label>
+            <div class="qty-stepper">
+              <button class="step-btn" type="button" onclick="stepQty(this, -1)" aria-label="수량 줄이기">−</button>
+              <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+              <button class="step-btn" type="button" onclick="stepQty(this, 1)" aria-label="수량 늘리기">+</button>
+            </div>
           </div>
           <div class="menu-row">
-            <label><input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L</label>
-            <span class="menu-price">1,500원</span>
-            <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+            <label>
+              <input type="checkbox" class="menu-check" value="1500" data-name="콜라 1.25L" onchange="recalc()">
+              <span class="menu-emoji" aria-hidden="true">🥤</span>
+              <span class="menu-name">콜라 1.25L<span class="menu-price">1,500원</span></span>
+            </label>
+            <div class="qty-stepper">
+              <button class="step-btn" type="button" onclick="stepQty(this, -1)" aria-label="수량 줄이기">−</button>
+              <input type="number" class="menu-qty" value="1" min="1" onchange="recalc()" onkeyup="recalc()">
+              <button class="step-btn" type="button" onclick="stepQty(this, 1)" aria-label="수량 늘리기">+</button>
+            </div>
           </div>
         </div>
 
         <div class="field-row">
           <label for="addr">배달 주소</label>
           <input type="text" id="addr" placeholder="주소를 입력하세요" onblur="checkAddress()">
+        </div>
+
+        <!-- 추가 기능: 주문 내역 미리보기 -->
+        <div class="order-summary" id="summary" aria-live="polite">
+          <span class="none">선택한 메뉴가 없습니다. 메뉴를 체크하면 여기에 주문 내역이 표시됩니다.</span>
         </div>
 
         <div class="total-box">
@@ -129,7 +208,7 @@
       <p class="small-note">주소 입력란에서 다른 곳으로 이동하면 입력 여부를 확인합니다. 총액이 0원이면 주문 전송을 막습니다.</p>
     </section>
 
-    <div class="practice-pager">
+    <div class="practice-pager wide">
       <a href="dom_list.html">← 실습 4: 댓글 추가·삭제</a>
       <a href="event_car.html">실습 6: 키보드 자동차 →</a>
     </div>
@@ -138,7 +217,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
-      <span>실습 5 · Event / Form</span>
+      <span class="footer-links">
+        <a href="portfolio.html">포트폴리오</a>
+        <span class="footer-tag">실습 5 · Event / Form</span>
+      </span>
     </div>
   </footer>
   <script src="script.js"></script>

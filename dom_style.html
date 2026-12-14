@@ -4,30 +4,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="DOM의 style 속성을 바꾸는 스타일 변환기 실습 페이지입니다.">
+  <meta name="theme-color" content="#5268e8">
   <title>스타일 변환기 | 심동섭의 홈페이지</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%235268e8'/><text x='50' y='69' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>">
   <link rel="stylesheet" href="style.css">
   <script>
-    // 1. 글자색 변경 (red)
+    // 글자 크기 단계: 0 = 기본(20px), 1 = 1단계(32px), 2 = 2단계(44px)
+    var sizeStep = 0;
+    var sizePx = ["", "32px", "44px"];
+
+    // 토글 상태 저장용
+    var colorOn = false;
+    var bgOn = false;
+
+    // 변경 대상 문장을 찾는 도우미 함수
+    function targetEl() {
+      return document.getElementById("target");
+    }
+
+    // 1. 글자색 변경 (red) — 다시 누르면 원래 색으로 돌아오는 토글
     function changeColor() {
-      var obj = document.getElementById("target");
-      obj.style.color = "red";
+      var obj = targetEl();
+      colorOn = !colorOn;
+      obj.style.color = colorOn ? "red" : "";
+      updateStatus();
     }
 
-    // 2. 글자 크기 변경 (32px)
+    // 2. 글자 크기 변경 (32px) — 첫 클릭에 정확히 32px
     function changeSize() {
-      var obj = document.getElementById("target");
-      obj.style.fontSize = "32px";
+      setSize(1);
     }
 
-    // 3. 배경색 변경 (yellow)
+    // 2-1. 추가 기능: 글자 크기 2단계 확대 (20px → 32px → 44px)
+    function growSize() {
+      setSize(sizeStep + 1);
+    }
+
+    // 2-2. 추가 기능: 글자 크기 한 단계 축소 (44px → 32px → 20px)
+    function shrinkSize() {
+      setSize(sizeStep - 1);
+    }
+
+    // 크기 단계를 적용한다 (""이면 CSS 기본값 20px)
+    function setSize(step) {
+      if (step < 0) { step = 0; }
+      if (step > 2) { step = 2; }
+      sizeStep = step;
+      targetEl().style.fontSize = sizePx[step];
+      updateStatus();
+    }
+
+    // 3. 배경색 변경 (yellow) — 다시 누르면 원래 배경으로 돌아오는 토글
     function changeBackground() {
-      var obj = document.getElementById("target");
-      obj.style.backgroundColor = "yellow";
+      var obj = targetEl();
+      bgOn = !bgOn;
+      obj.style.backgroundColor = bgOn ? "yellow" : "";
+      updateStatus();
     }
 
     // 4. 숨기기 / 보이기 토글 (display)
     function toggleVisibility() {
-      var obj = document.getElementById("target");
+      var obj = targetEl();
 
       // 현재 display 상태가 none이면 보이기, 아니면 숨기기
       if (obj.style.display === "none") {
@@ -35,22 +72,51 @@
       } else {
         obj.style.display = "none";
       }
+      updateStatus();
     }
 
     // 5. 처음 상태로 되돌리기 (추가 기능)
     function resetStyle() {
-      var obj = document.getElementById("target");
+      var obj = targetEl();
+      colorOn = false;
+      bgOn = false;
       obj.style.color = "";
       obj.style.fontSize = "";
       obj.style.backgroundColor = "";
       obj.style.display = "";
+      setSize(0);
+      updateStatus();
+    }
+
+    // 화면 아래의 현재 상태 문구와 크기 단계 표시를 갱신한다
+    function updateStatus() {
+      var obj = targetEl();
+      var meters = document.querySelectorAll("#sizeMeter li");
+
+      for (var i = 0; i < meters.length; i++) {
+        meters[i].className = (i === sizeStep) ? "is-on" : "";
+      }
+
+      var statusText = document.getElementById("statusText");
+      if (!statusText) { return; }
+
+      var sizeName = ["기본(20px)", "1단계(32px)", "2단계(44px)"][sizeStep];
+      var shown = (obj.style.display === "none") ? "숨김" : "보임";
+
+      statusText.innerHTML = "글자색 " + (colorOn ? "<em>red</em>" : "기본")+
+        " · 크기 " + sizeName +
+        " · 배경 " + (bgOn ? "<em>yellow</em>" : "기본") +
+        " · " + shown;
     }
   </script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">심</span>
+        <span class="brand-text">심동섭 <em>·</em> 정보융합학부</span>
+      </a>
       <div class="nav-links">
         <a href="index.html">홈</a>
         <a href="about.html">소개</a>
@@ -65,23 +131,37 @@
     <section class="tool-card">
       <p class="eyebrow">PRACTICE 03 · DOM STYLE</p>
       <h1>스타일 변환기</h1>
-      <p class="tool-description">버튼을 눌러 아래 문장의 스타일을 바꿔 보세요.</p>
+      <p class="tool-description">버튼을 눌러 아래 문장의 스타일을 바꿔 보세요. 글자색과 배경색은 다시 누르면 원래대로 돌아옵니다.</p>
 
       <!-- 변경 대상 문장 -->
       <p id="target">이 문장의 스타일을 바꿔보세요!</p>
 
-      <!-- 제어 버튼들 -->
+      <!-- 글자 크기 단계 표시 (20px → 32px → 44px) -->
+      <ul class="size-meter" id="sizeMeter" aria-label="글자 크기 단계">
+        <li class="is-on"><b>기본</b> 20px</li>
+        <li><b>1단계</b> 32px</li>
+        <li><b>2단계</b> 44px</li>
+      </ul>
+
+      <!-- 필수 제어 버튼들 -->
       <div class="btn-set">
         <button class="btn primary" type="button" onclick="changeColor()">글자색 변경</button>
         <button class="btn" type="button" onclick="changeSize()">크게 보기</button>
         <button class="btn" type="button" onclick="changeBackground()">배경 강조</button>
         <button class="btn" type="button" onclick="toggleVisibility()">숨기기 / 보이기</button>
       </div>
+
+      <!-- 추가 기능 버튼들 -->
       <div class="btn-set" style="margin-top: 10px;">
-        <button class="btn" type="button" onclick="resetStyle()">처음 상태로</button>
+        <button class="btn ghost" type="button" onclick="growSize()">글자 더 크게 (2단계) ↑</button>
+        <button class="btn ghost" type="button" onclick="shrinkSize()">글자 작게 ↓</button>
+        <button class="btn ghost" type="button" onclick="resetStyle()">처음 상태로</button>
       </div>
 
-      <p class="small-note">‘숨기기 / 보이기’는 누를 때마다 display 값이 none ↔ block으로 바뀌는 토글 버튼입니다.</p>
+      <p class="status-line">현재 상태 — <b id="statusText">글자색 기본 · 크기 기본(20px) · 배경 기본 · 보임</b></p>
+
+      <p class="small-note">‘숨기기 / 보이기’는 누를 때마다 display 값이 none ↔ block으로 바뀌는 토글입니다.
+      ‘글자색 변경’과 ‘배경 강조’도 두 번째로 누르면 원래대로 돌아갑니다.</p>
     </section>
 
     <div class="practice-pager">
@@ -93,7 +173,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
-      <span>실습 3 · DOM Style</span>
+      <span class="footer-links">
+        <a href="portfolio.html">포트폴리오</a>
+        <span class="footer-tag">실습 3 · DOM Style</span>
+      </span>
     </div>
   </footer>
   <script src="script.js"></script>

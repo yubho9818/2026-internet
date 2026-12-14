@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="createElement와 appendChild, removeChild로 댓글을 추가하고 삭제하는 실습 페이지입니다.">
+  <meta name="theme-color" content="#5268e8">
   <title>댓글 추가·삭제 | 심동섭의 홈페이지</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%235268e8'/><text x='50' y='69' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>">
   <link rel="stylesheet" href="style.css">
   <script>
     // 댓글을 목록에 추가하는 함수
@@ -55,16 +57,20 @@
       input.focus();
     }
 
-    // 댓글 개수 안내 문구 갱신
+    // 댓글 개수 배지와 안내 문구 갱신
     function updateHint() {
       var list = document.getElementById("commentList");
       var hint = document.getElementById("commentHint");
-      if (!hint) { return; }
+      var badge = document.getElementById("commentCount");
+      if (!list || !hint) { return; }
 
-      if (list.children.length === 0) {
+      var count = list.children.length;
+      if (badge) { badge.textContent = count; }
+
+      if (count === 0) {
         hint.innerHTML = "아직 댓글이 없습니다. 위 입력창에 댓글을 적고 <strong>등록</strong>을 눌러 보세요.";
       } else {
-        hint.innerHTML = "댓글 " + list.children.length + "개 · 목록의 댓글을 클릭하면 삭제됩니다.";
+        hint.innerHTML = "댓글 " + count + "개 · 목록의 댓글을 클릭하면 삭제됩니다.";
       }
     }
 
@@ -78,7 +84,10 @@
 <body>
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">심</span>
+        <span class="brand-text">심동섭 <em>·</em> 정보융합학부</span>
+      </a>
       <div class="nav-links">
         <a href="index.html">홈</a>
         <a href="about.html">소개</a>
@@ -101,10 +110,18 @@
         <button class="btn primary" type="button" onclick="submitComment()">등록</button>
       </div>
 
-      <!-- 댓글이 들어갈 목록 -->
-      <ul id="commentList"></ul>
+      <div class="list-board">
+        <div class="board-head">
+          <h2 class="mini-title">댓글 <span class="count-badge" id="commentCount">0</span></h2>
+          <p class="hint" id="commentHint">아직 댓글이 없습니다.</p>
+        </div>
 
-      <p class="hint" id="commentHint">아직 댓글이 없습니다.</p>
+        <!-- 댓글이 들어갈 목록 -->
+        <ul id="commentList"></ul>
+
+        <p class="empty-state"><span class="empty-emoji" aria-hidden="true">💬</span>아직 댓글이 없습니다. 위 입력창에 댓글을 적고 <strong>등록</strong>을 눌러 보세요.</p>
+      </div>
+
       <p class="small-note">createElement('li')로 만든 요소를 appendChild로 추가하고, 클릭하면 this.parentElement.removeChild(this)로 삭제합니다.</p>
     </section>
 
@@ -117,7 +134,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
-      <span>실습 4 · DOM List</span>
+      <span class="footer-links">
+        <a href="portfolio.html">포트폴리오</a>
+        <span class="footer-tag">실습 4 · DOM List</span>
+      </span>
     </div>
   </footer>
   <script src="script.js"></script>

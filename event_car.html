@@ -4,18 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="window.onkeydown과 keyCode로 자동차를 움직이는 키보드 자동차 실습 페이지입니다.">
+  <meta name="theme-color" content="#5268e8">
   <title>키보드 자동차 | 심동섭의 홈페이지</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%235268e8'/><text x='50' y='69' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'>S</text></svg>">
   <link rel="stylesheet" href="style.css">
   <script>
     var x = 100;      // 자동차의 x좌표
     var y = 100;      // 자동차의 y좌표
     var step = 10;    // 한 번에 이동하는 거리(px)
 
+    // 자동차가 바라보는 방향 (0: 오른쪽, 1: 아래, 2: 왼쪽, 3: 위)
+    var dir = 0;
+    var DEG = [0, 90, 180, 270];
+    var ARROW = ["→", "↓", "←", "↑"];
+
     var carEl = null;
     var stageEl = null;
     var infoEl = null;
 
-    // 좌표를 스테이지(화면) 안으로 제한한 뒤 자동차에 적용한다
+    // 좌표를 스테이지(도로) 안으로 제한한 뒤 자동차에 적용한다
     function moveCar() {
       var maxX = stageEl.clientWidth - carEl.offsetWidth;
       var maxY = stageEl.clientHeight - carEl.offsetHeight;
@@ -30,7 +37,10 @@
       carEl.style.left = x + "px";
       carEl.style.top = y + "px";
 
-      infoEl.innerHTML = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
+      // 이동한 방향으로 자동차(헤드라이트)를 돌린다
+      carEl.style.transform = "rotate(" + DEG[dir] + "deg)";
+
+      infoEl.innerHTML = "현재 좌표 (x, y) = (<b>" + x + "</b>, <b>" + y + "</b>) · 방향 <span class='dir'>" + ARROW[dir] + "</span>";
     }
 
     // 방향키 입력 처리
@@ -38,11 +48,11 @@
       e = e || window.event;
 
       switch (e.keyCode) {
-        case 37: x -= step; break;   // ← 왼쪽
-        case 38: y -= step; break;   // ↑ 위쪽
-        case 39: x += step; break;   // → 오른쪽
-        case 40: y += step; break;   // ↓ 아래쪽
-        default: return;             // 방향키가 아니면 아무것도 하지 않음
+        case 37: x -= step; dir = 2; break;   // ← 왼쪽
+        case 38: y -= step; dir = 3; break;   // ↑ 위쪽
+        case 39: x += step; dir = 0; break;   // → 오른쪽
+        case 40: y += step; dir = 1; break;   // ↓ 아래쪽
+        default: return;                      // 방향키가 아니면 아무것도 하지 않음
       }
 
       moveCar();
@@ -55,6 +65,7 @@
     function resetCar() {
       x = 100;
       y = 100;
+      dir = 0;
       moveCar();
     }
 
@@ -75,7 +86,10 @@
 <body>
   <header class="site-header">
     <nav class="nav container">
-      <a class="brand" href="index.html">심동섭 <span>·</span> 정보융합학부</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">심</span>
+        <span class="brand-text">심동섭 <em>·</em> 정보융합학부</span>
+      </a>
       <div class="nav-links">
         <a href="index.html">홈</a>
         <a href="about.html">소개</a>
@@ -90,22 +104,65 @@
     <section class="tool-card wide">
       <p class="eyebrow">PRACTICE 06 · KEY EVENT</p>
       <h1>키보드 자동차</h1>
-      <p class="tool-description">방향키(← ↑ → ↓)를 눌러 자동차를 10px씩 움직여 보세요. 자동차는 스테이지 밖으로 나갈 수 없습니다.</p>
+      <p class="tool-description">방향키(← ↑ → ↓)를 눌러 자동차를 10px씩 움직여 보세요. 자동차는 도로 배경 밖으로 나갈 수 없습니다.</p>
 
       <div id="stage">
-        <div id="car" aria-label="자동차">🚗</div>
+        <!-- CSS/인라인 SVG로 그린 자동차 (이미지 파일 없이 가볍게) -->
+        <div id="car" role="img" aria-label="도로 위의 자동차">
+          <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="bodyPaint" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff7a6b"/>
+                <stop offset="55%" stop-color="#e8483f"/>
+                <stop offset="100%" stop-color="#b62a26"/>
+              </linearGradient>
+              <linearGradient id="glassTint" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d6ecff"/>
+                <stop offset="100%" stop-color="#8bb9e8"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 바퀴 4개 -->
+            <rect x="12" y="16" width="13" height="8" rx="4" fill="#1b1f2a"/>
+            <rect x="12" y="48" width="13" height="8" rx="4" fill="#1b1f2a"/>
+            <rect x="46" y="16" width="13" height="8" rx="4" fill="#1b1f2a"/>
+            <rect x="46" y="48" width="13" height="8" rx="4" fill="#1b1f2a"/>
+
+            <!-- 헤드라이트 불빛 (차가 바라보는 쪽으로 함께 회전) -->
+            <path d="M64 26 L72 18 L72 40 L64 34 Z" fill="#ffe98a" opacity=".38"/>
+
+            <!-- 차체 -->
+            <rect x="5" y="21" width="62" height="30" rx="14" fill="url(#bodyPaint)"/>
+            <rect x="9" y="24" width="54" height="9" rx="6" fill="#ffffff" opacity=".16"/>
+
+            <!-- 창문과 지붕 -->
+            <rect x="22" y="25" width="26" height="22" rx="7" fill="#232b38"/>
+            <rect x="43" y="27" width="5" height="18" rx="2.5" fill="url(#glassTint)"/>
+            <rect x="24" y="27" width="5" height="18" rx="2.5" fill="url(#glassTint)" opacity=".72"/>
+            <rect x="33" y="29" width="6" height="14" rx="3" fill="#2f3a4a"/>
+
+            <!-- 헤드라이트 / 미등 -->
+            <rect x="60" y="23" width="6" height="7" rx="3" fill="#fff8d0"/>
+            <rect x="60" y="43" width="6" height="7" rx="3" fill="#fff8d0"/>
+            <rect x="6" y="24" width="4" height="6" rx="2" fill="#ff6060"/>
+            <rect x="6" y="43" width="4" height="6" rx="2" fill="#ff6060"/>
+          </svg>
+        </div>
       </div>
 
       <p id="info">현재 좌표 (x, y) = (100, 100)</p>
+
+      <p class="key-hint"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> 방향키로 이동 · 한 번에 10px씩</p>
 
       <div class="btn-set" style="margin-top: 14px;">
         <button class="btn" type="button" onclick="resetCar()">위치 초기화</button>
       </div>
 
-      <p class="small-note">position: absolute와 px 단위로 좌표를 지정하고, window.onkeydown에서 keyCode 37 · 38 · 39 · 40을 읽어 이동합니다.</p>
+      <p class="small-note">position: absolute와 px 단위로 좌표를 지정하고, window.onkeydown에서 keyCode 37 · 38 · 39 · 40을 읽어 이동합니다.
+      좌표는 도로 크기 안으로 제한되어 배경 밖으로 나가지 않습니다.</p>
     </section>
 
-    <div class="practice-pager">
+    <div class="practice-pager wide">
       <a href="event_order.html">← 실습 5: 스마트 피자 주문서</a>
       <a href="portfolio.html">포트폴리오로 →</a>
     </div>
@@ -114,7 +171,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span id="year"></span> 심동섭 · 정보융합학부 2026404056</span>
-      <span>실습 6 · Key Event</span>
+      <span class="footer-links">
+        <a href="portfolio.html">포트폴리오</a>
+        <span class="footer-tag">실습 6 · Key Event</span>
+      </span>
     </div>
   </footer>
   <script src="script.js"></script>
