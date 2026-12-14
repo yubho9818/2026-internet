@@ -223,8 +223,13 @@ section[id] { scroll-margin-top: 92px; }
 .tool-description { margin: 12px auto 0; max-width: 48ch; color: var(--muted); font-size: 14px; }
 .tool-visual { margin: 22px 0 8px; font-size: 44px; line-height: 1; }
 .hint { margin: 0 0 18px; color: #8791a3; font-size: 12px; }
-.small-note { margin: 20px 0 0; color: #9aa3b2; font-size: 11px; }
-.small-note a { color: var(--accent); font-weight: 700; }
+.small-note { margin: 20px 0 0; color: #9aa3b2; font-size: 11px; }.small-note a { color: var(--accent); font-weight: 700; }
+.extra-badge {
+  display: inline-flex; align-items: center; gap: 6px; margin: 16px 0 0; padding: 6px 12px;
+  border: 1px solid #dbe6ff; border-radius: 999px; background: linear-gradient(135deg, #f2f6ff, #f6f2ff);
+  color: #4f6bd8; font-size: 10.5px; font-weight: 800; letter-spacing: .01em;
+}
+.extra-badge b { color: var(--violet); font-weight: 800; }
 .practice-pager { display: flex; justify-content: space-between; gap: 12px; width: min(660px, 100%); margin: 20px auto 0; font-size: 12px; color: var(--muted); }
 .practice-pager.wide { width: min(840px, 100%); }
 .practice-pager a { padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: #fff; transition: .2s; }
@@ -390,8 +395,11 @@ section[id] { scroll-margin-top: 92px; }
   content: ""; position: absolute; inset: 0; border-radius: 12px; pointer-events: none;
   box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .16), inset 0 0 0 15px rgba(255, 255, 255, .035);
 }
+.road-line { position: absolute; left: 18px; right: 18px; height: 0; border-top: 3px dashed rgba(255, 255, 255, .24); pointer-events: none; }
+.road-line-top { top: 20px; }
+.road-line-bottom { bottom: 20px; }
 #car {
-  position: absolute; left: 100px; top: 100px; width: 72px; height: 72px; z-index: 2;
+  position: absolute; left: 100px; top: 100px; width: 84px; height: 84px; z-index: 2;
   transition: left .08s linear, top .08s linear, transform .18s ease;
 }
 #car svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 7px 10px rgba(0, 0, 0, .42)); }

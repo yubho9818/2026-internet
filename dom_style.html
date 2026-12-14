@@ -58,7 +58,15 @@
     function changeBackground() {
       var obj = targetEl();
       bgOn = !bgOn;
-      obj.style.backgroundColor = bgOn ? "yellow" : "";
+
+      if (bgOn) {
+        obj.style.backgroundColor = "yellow";
+        // CSS에 깔린 그라데이션 배경을 잠시 지워야 노란색이 제대로 보인다
+        obj.style.backgroundImage = "none";
+      } else {
+        obj.style.backgroundColor = "";
+        obj.style.backgroundImage = "";
+      }
       updateStatus();
     }
 
@@ -83,6 +91,7 @@
       obj.style.color = "";
       obj.style.fontSize = "";
       obj.style.backgroundColor = "";
+      obj.style.backgroundImage = "";
       obj.style.display = "";
       setSize(0);
       updateStatus();
@@ -132,6 +141,7 @@
       <p class="eyebrow">PRACTICE 03 · DOM STYLE</p>
       <h1>스타일 변환기</h1>
       <p class="tool-description">버튼을 눌러 아래 문장의 스타일을 바꿔 보세요. 글자색과 배경색은 다시 누르면 원래대로 돌아옵니다.</p>
+      <p class="extra-badge">＋ 추가 기능 <b>2단계 확대(20 → 32 → 44px) · 색상·배경 토글 · 한 단계씩 축소</b></p>
 
       <!-- 변경 대상 문장 -->
       <p id="target">이 문장의 스타일을 바꿔보세요!</p>

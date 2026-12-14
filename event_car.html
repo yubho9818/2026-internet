@@ -105,8 +105,11 @@
       <p class="eyebrow">PRACTICE 06 · KEY EVENT</p>
       <h1>키보드 자동차</h1>
       <p class="tool-description">방향키(← ↑ → ↓)를 눌러 자동차를 10px씩 움직여 보세요. 자동차는 도로 배경 밖으로 나갈 수 없습니다.</p>
+      <p class="extra-badge">＋ 추가 기능 <b>CSS·SVG 자동차(방향 회전) · 도로 배경 · 배경 이탈 방지</b></p>
 
       <div id="stage">
+        <span class="road-line road-line-top" aria-hidden="true"></span>
+        <span class="road-line road-line-bottom" aria-hidden="true"></span>
         <!-- CSS/인라인 SVG로 그린 자동차 (이미지 파일 없이 가볍게) -->
         <div id="car" role="img" aria-label="도로 위의 자동차">
           <svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
