@@ -30,6 +30,8 @@ body {
   background-attachment: fixed;
   font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-decoration: none; }
@@ -225,7 +227,8 @@ section[id] { scroll-margin-top: 92px; }
 .hint { margin: 0 0 18px; color: #8791a3; font-size: 12px; }
 .small-note { margin: 20px 0 0; color: #9aa3b2; font-size: 11px; }.small-note a { color: var(--accent); font-weight: 700; }
 .extra-badge {
-  display: inline-flex; align-items: center; gap: 6px; margin: 16px 0 0; padding: 6px 12px;
+  display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 6px 12px;
+  max-width: 100%; line-height: 1.5;
   border: 1px solid #dbe6ff; border-radius: 999px; background: linear-gradient(135deg, #f2f6ff, #f6f2ff);
   color: #4f6bd8; font-size: 10.5px; font-weight: 800; letter-spacing: .01em;
 }
